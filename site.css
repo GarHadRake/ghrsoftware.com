@@ -87,7 +87,8 @@ a:hover { text-decoration-thickness: 2px; }
   letter-spacing: -0.01em;
   text-decoration: none;
 }
-.brand img { display: block; width: 28px; height: 28px; }
+/* The app's logo (brand/icon.svg) is a full square; round it the way a launcher would. */
+.brand img { display: block; width: 28px; height: 28px; border-radius: 8px; }
 
 main { flex: 1; }
 
