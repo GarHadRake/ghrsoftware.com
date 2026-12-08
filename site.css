@@ -1,0 +1,251 @@
+/*
+ * ghrsoftware.com. The colours are the app's Halo theme (app/.../ui/theme/Halo.kt), light and dark, so the company
+ * site and the app look like one family. No web fonts, scripts or trackers: the site loads nothing from anyone else.
+ */
+
+:root {
+  color-scheme: light dark;
+  --bg: #F3F2F7;
+  --surface: #FFFFFF;
+  --surface-2: #F0EEF6;
+  --line: #E3E0EC;
+  --text: #15131D;
+  --text-2: #5D5970;
+  --brand: #5B3FF0;
+  --brand-text: #4A2FD9;
+  --brand-soft: #ECE8FF;
+  --volt: #C6F24E;
+  --again: #C9303A;
+  --again-soft: #FDECEC;
+  --hard: #9A5B00;
+  --hard-soft: #FFF1DB;
+  --good: #087A4E;
+  --good-soft: #E2F6EC;
+  --easy: #1A5FD0;
+  --easy-soft: #E6EFFF;
+  --shadow: 0 1px 2px rgb(42 30 120 / 6%), 0 18px 40px -18px rgb(42 30 120 / 30%);
+  --radius: 20px;
+  --font: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0C0B11;
+    --surface: #16141E;
+    --surface-2: #201D2B;
+    --line: #2B2738;
+    --text: #F5F3FA;
+    --text-2: #A9A4BB;
+    --brand: #9D8BFF;
+    --brand-text: #B4A6FF;
+    --brand-soft: #2C2742;
+    --volt: #D2F75B;
+    --again: #FF7B7F;
+    --again-soft: #3B242E;
+    --hard: #FFB547;
+    --hard-soft: #372B24;
+    --good: #45DDA3;
+    --good-soft: #1D3031;
+    --easy: #79B8FF;
+    --easy-soft: #262E42;
+    --shadow: 0 1px 2px rgb(0 0 0 / 40%), 0 20px 44px -18px rgb(0 0 0 / 75%);
+  }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+/* overflow-x: the tilted cards behind the home page's card mustn't make a narrow phone scroll sideways. */
+html { overflow-x: clip; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+  color: var(--text);
+  font: 17px/1.6 var(--font);
+}
+
+a { color: var(--brand-text); text-underline-offset: 0.18em; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 3px solid var(--brand); outline-offset: 3px; border-radius: 6px; }
+
+.wrap { width: min(100% - 2.5rem, 68rem); margin-inline: auto; }
+
+/* Header and footer, shared by every page */
+
+.top { padding-block: 1.5rem; }
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: var(--text);
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+}
+.brand img { display: block; width: 28px; height: 28px; }
+
+main { flex: 1; }
+
+.foot {
+  padding-block: 2rem;
+  border-top: 1px solid var(--line);
+  color: var(--text-2);
+  font-size: 0.9rem;
+}
+.foot .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem 1.5rem; }
+.foot p { margin: 0; }
+
+/* Home page */
+
+.hero { display: grid; align-items: center; gap: 3.5rem; padding-block: 3rem 4.5rem; }
+@media (min-width: 54rem) {
+  .hero { grid-template-columns: 1.2fr 0.8fr; padding-block: 5rem 6.5rem; }
+}
+
+.eyebrow {
+  margin: 0 0 1rem;
+  color: var(--text-2);
+  font-size: 0.85rem;
+  font-weight: 650;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(2.3rem, 1.4rem + 3.8vw, 3.75rem);
+  font-weight: 760;
+  line-height: 1.06;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+h1 em { font-style: normal; color: var(--brand-text); }
+
+.lede { max-width: 35rem; margin: 1.5rem 0 0; color: var(--text-2); font-size: 1.18rem; }
+
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 2.25rem 0 0;
+  padding: 0.45rem 1rem 0.45rem 0.8rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  font-size: 0.92rem;
+  font-weight: 650;
+}
+.status::before {
+  content: "";
+  width: 0.6rem;
+  height: 0.6rem;
+  border-radius: 50%;
+  background: var(--volt);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--volt) 30%, transparent);
+}
+
+/* The stack of flashcards beside the headline: decoration only, hidden from screen readers. */
+.deck { position: relative; width: min(100% - 3rem, 20rem); aspect-ratio: 4 / 5; margin-inline: auto; }
+.deck > div {
+  position: absolute;
+  inset: 0;
+  border: 1px solid var(--line);
+  border-radius: 28px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+.deck > div:nth-child(1) { background: var(--surface-2); transform: rotate(-9deg) translate(-7%, 4%); }
+.deck > div:nth-child(2) { background: var(--brand-soft); transform: rotate(6deg) translate(6%, 1%); }
+.deck .front { display: flex; flex-direction: column; padding: 1.75rem 1.25rem 1.25rem; }
+.deck .tag {
+  align-self: center;
+  padding: 0.2rem 0.7rem;
+  border-radius: 999px;
+  background: var(--brand-soft);
+  color: var(--brand-text);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+.deck .word { margin: auto 0 0; font-size: 2rem; font-weight: 720; letter-spacing: -0.02em; text-align: center; }
+.deck .rule { height: 1px; margin: 1.1rem 18%; background: var(--line); }
+.deck .answer { margin: 0 0 auto; color: var(--text-2); font-size: 1.15rem; text-align: center; }
+.deck .grades { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.4rem; margin-top: 1.25rem; }
+.deck .grades span { padding: 0.55rem 0; border-radius: 12px; font-size: 0.78rem; font-weight: 700; text-align: center; }
+.deck .again { background: var(--again-soft); color: var(--again); }
+.deck .hard { background: var(--hard-soft); color: var(--hard); }
+.deck .good { background: var(--good-soft); color: var(--good); }
+.deck .easy { background: var(--easy-soft); color: var(--easy); }
+
+.contact { padding-block: 3.5rem 5rem; border-top: 1px solid var(--line); }
+.contact h2 { margin: 0 0 1.5rem; font-size: 1.5rem; letter-spacing: -0.02em; }
+.contact dl { display: grid; gap: 1rem; margin: 0; }
+@media (min-width: 40rem) {
+  .contact dl { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+.contact dl > div {
+  padding: 1.25rem 1.4rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+.contact dt { color: var(--text-2); font-size: 0.92rem; }
+.contact dd { margin: 0.3rem 0 0; font-size: 1.1rem; font-weight: 650; overflow-wrap: anywhere; }
+
+/* The privacy policy page */
+
+.policy .wrap { max-width: 46rem; }
+.policy h1 { margin-top: 2rem; font-size: clamp(2rem, 1.5rem + 2vw, 2.8rem); }
+.policy-meta { margin-top: 0.75rem; color: var(--text-2); }
+.policy-meta p { margin: 0; }
+
+.policy h2 {
+  margin: 3rem 0 0.75rem;
+  font-size: 1.4rem;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+  scroll-margin-top: 1.5rem;
+}
+.policy ul { padding-left: 1.3rem; }
+.policy li + li { margin-top: 0.45rem; }
+.policy strong { font-weight: 680; }
+.policy a { overflow-wrap: anywhere; }
+.policy { padding-bottom: 4rem; }
+
+.policy .toc {
+  margin: 2rem 0 1rem;
+  padding: 1.25rem 1.5rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+.policy .toc h2 {
+  margin: 0 0 0.6rem;
+  color: var(--text-2);
+  font-size: 0.82rem;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+.policy .toc ol { margin: 0; padding-left: 1.3rem; columns: 2 15rem; column-gap: 2.5rem; }
+.policy .toc li { margin: 0.15rem 0; break-inside: avoid; }
+
+/* Draft previews only: a policy detail still to fill in, and the banner that says the build isn't for publishing */
+mark { padding: 0 0.2em; border-radius: 4px; background: var(--hard-soft); color: var(--hard); }
+.draft-banner {
+  padding: 0.6rem 1.25rem;
+  background: var(--hard-soft);
+  color: var(--hard);
+  font-size: 0.9rem;
+  font-weight: 650;
+  text-align: center;
+}
+
+/* Page not found */
+
+.missing { padding-block: 5rem 7rem; }
+.missing p { color: var(--text-2); font-size: 1.15rem; }
