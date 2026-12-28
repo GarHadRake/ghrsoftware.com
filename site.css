@@ -14,7 +14,6 @@
   --brand: #5B3FF0;
   --brand-text: #4A2FD9;
   --brand-soft: #ECE8FF;
-  --volt: #C6F24E;
   --again: #C9303A;
   --again-soft: #FDECEC;
   --hard: #9A5B00;
@@ -39,7 +38,6 @@
     --brand: #9D8BFF;
     --brand-text: #B4A6FF;
     --brand-soft: #2C2742;
-    --volt: #D2F75B;
     --again: #FF7B7F;
     --again-soft: #3B242E;
     --hard: #FFB547;
@@ -130,26 +128,22 @@ h1 em { font-style: normal; color: var(--brand-text); }
 
 .lede { max-width: 35rem; margin: 1.5rem 0 0; color: var(--text-2); font-size: 1.18rem; }
 
-.status {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.6rem;
+.get {
+  display: inline-block;
   margin: 2.25rem 0 0;
-  padding: 0.45rem 1rem 0.45rem 0.8rem;
-  border: 1px solid var(--line);
+  padding: 0.85rem 1.7rem;
   border-radius: 999px;
-  background: var(--surface);
-  font-size: 0.92rem;
-  font-weight: 650;
+  background: var(--brand);
+  color: var(--surface);
+  font-size: 1.08rem;
+  font-weight: 700;
+  text-align: center;
+  text-wrap: balance;
+  text-decoration: none;
+  box-shadow: var(--shadow);
 }
-.status::before {
-  content: "";
-  width: 0.6rem;
-  height: 0.6rem;
-  border-radius: 50%;
-  background: var(--volt);
-  box-shadow: 0 0 0 4px color-mix(in srgb, var(--volt) 30%, transparent);
-}
+.get:hover { background: var(--brand-text); }
+.get:focus-visible { border-radius: 999px; }
 
 /* The stack of flashcards beside the headline: decoration only, hidden from screen readers. */
 .deck { position: relative; width: min(100% - 3rem, 20rem); aspect-ratio: 4 / 5; margin-inline: auto; }
