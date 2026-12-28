@@ -128,22 +128,13 @@ h1 em { font-style: normal; color: var(--brand-text); }
 
 .lede { max-width: 35rem; margin: 1.5rem 0 0; color: var(--text-2); font-size: 1.18rem; }
 
-.get {
-  display: inline-block;
-  margin: 2.25rem 0 0;
-  padding: 0.85rem 1.7rem;
-  border-radius: 999px;
-  background: var(--brand);
-  color: var(--surface);
-  font-size: 1.08rem;
-  font-weight: 700;
-  text-align: center;
-  text-wrap: balance;
-  text-decoration: none;
-  box-shadow: var(--shadow);
-}
-.get:hover { background: var(--brand-text); }
-.get:focus-visible { border-radius: 999px; }
+/*
+ * Google's own badge, exactly as Google provides it: their rules don't allow a changed one. The picture has the clear
+ * space they ask for around it, 41 of its 250 pixels on each side; the margins take that back, so the badge lines up.
+ */
+.get { --h: 5.75rem; --clear: calc(var(--h) * 41 / 250); display: inline-block; margin: calc(2.25rem - var(--clear)) 0 0 calc(-1 * var(--clear)); }
+.get img { display: block; width: auto; height: var(--h); }
+.get:focus-visible { outline-offset: calc(4px - var(--clear)); }
 
 /* The stack of flashcards beside the headline: decoration only, hidden from screen readers. */
 .deck { position: relative; width: min(100% - 3rem, 20rem); aspect-ratio: 4 / 5; margin-inline: auto; }
